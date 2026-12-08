@@ -1,0 +1,15 @@
+{
+  "name": "encuesta-orbita",
+  "private": true,
+  "type": "module",
+  "description": "Encuesta anónima para el piloto de Órbita en la UA. Respuestas cifradas en el navegador.",
+  "scripts": {
+    "clave": "node herramientas/generar-clave.mjs",
+    "local": "node herramientas/servidor-local.mjs",
+    "leer": "node herramientas/leer-respuestas.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^1.0.0"
+  },
+  "engines": { "node": ">=20" }
+}

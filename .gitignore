@@ -5,3 +5,4 @@ node_modules/
 respuestas*.csv
 respuestas*.json
 .datos-prueba/
+__pycache__/

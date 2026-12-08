@@ -5,7 +5,7 @@ Encuesta anónima para saber cómo usan UACloud y Moodle los estudiantes de cada
 ## Cómo protege los datos
 - **Anónima:** no pide nombre, correo, DNI ni expediente. Tampoco guarda hora exacta ni datos del navegador (solo el mes).
 - **Cifrada en el navegador:** cada respuesta se cifra con la clave pública (RSA-OAEP 3072 + AES-GCM 256) antes de salir del móvil u ordenador del alumno.
-- **Solo nosotros podemos leerla:** la clave privada está únicamente en `~/.orbita-encuesta/clave_privada.pem` de este portátil. Vercel solo guarda texto cifrado.
+- **Solo nosotros podemos leerla:** la clave privada está únicamente en `~/.orbita-encuesta/clave_privada.pem` de este portátil. Vercel solo guarda texto cifrado, en un almacén privado en Frankfurt.
 - **Sin rastreo:** sin cookies, analítica, fuentes ni scripts de terceros (CSP estricta en `vercel.json`).
 - **Anti-bots:** campo trampa y tiempo mínimo de 20 s; los envíos sospechosos se descartan sin guardarse.
 
@@ -21,8 +21,8 @@ Encuesta anónima para saber cómo usan UACloud y Moodle los estudiantes de cada
 ## Publicar en Vercel (una vez)
 1. Sube esta carpeta a un repositorio **privado** de GitHub.
 2. En vercel.com → *Add New → Project*, importa el repositorio (preset *Other*, sin cambiar nada).
-3. En el proyecto → *Storage → Create → Blob*, conéctalo al proyecto. Vercel crea la variable `BLOB_READ_WRITE_TOKEN`.
-4. Vuelve a desplegar (*Deployments → Redeploy*) para que la función vea la variable.
+3. En el proyecto → *Storage → Create Database → Blob*: acceso **Private**, región **Frankfurt (fra1)** y marca «Add a read-write token env var». Vercel crea `BLOB_READ_WRITE_TOKEN` y `BLOB_STORE_ID`.
+4. Vuelve a desplegar (*Deployments → Redeploy*) para que la función vea las variables.
 5. Copia el valor de `BLOB_READ_WRITE_TOKEN` (Settings → Environment Variables) en este portátil:
    `printf '%s' 'EL_TOKEN' > ~/.orbita-encuesta/token-blob && chmod 600 ~/.orbita-encuesta/token-blob`
 

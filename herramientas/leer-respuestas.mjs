@@ -32,7 +32,7 @@ if (local) {
 } else {
   const token = process.env.BLOB_READ_WRITE_TOKEN || (existsSync(TOKEN_BLOB) ? readFileSync(TOKEN_BLOB, 'utf8').trim() : '');
   if (!token) { console.error(`Falta el token de Vercel Blob: guárdalo en ${TOKEN_BLOB} o en la variable BLOB_READ_WRITE_TOKEN.`); process.exit(1); }
-  const { list, del } = await import('@vercel/blob');
+  const { list, get, del } = await import('@vercel/blob');
   const bajadas = [];
   let cursor;
   do {
@@ -41,9 +41,9 @@ if (local) {
       const nombre = basename(b.pathname);
       const ruta = join(cifradas, nombre);
       if (!existsSync(ruta)) {
-        const r = await fetch(b.url, { cache: 'no-store' });
-        if (!r.ok) { console.error(`No se pudo bajar ${nombre}: ${r.status}`); continue; }
-        writeFileSync(ruta, await r.text(), { mode: 0o600 });
+        const r = await get(b.pathname, { access: 'private', token, useCache: false });
+        if (!r || r.statusCode !== 200) { console.error(`No se pudo bajar ${nombre}`); continue; }
+        writeFileSync(ruta, await new Response(r.stream).text(), { mode: 0o600 });
         nuevas++;
       }
       bajadas.push(b.url);

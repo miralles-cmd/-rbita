@@ -1,4 +1,4 @@
-// Recibe una respuesta YA CIFRADA y la guarda en Vercel Blob.
+// Recibe una respuesta YA CIFRADA y la guarda en un almacén privado de Vercel Blob.
 // Este servidor no puede leer las respuestas: no tiene la clave privada.
 // No se guarda la IP, ni la hora exacta, ni datos del navegador.
 import { put } from '@vercel/blob';
@@ -39,7 +39,7 @@ export default async function handler(req, res) {
 
   try {
     await put(`respuestas/${randomUUID()}.json`, JSON.stringify({ v: body.v, k: body.k, iv: body.iv, ct: body.ct }), {
-      access: 'public', // el contenido va cifrado y el nombre es aleatorio
+      access: 'private', // solo se lee con el token; además el contenido va cifrado
       contentType: 'application/json',
       addRandomSuffix: false,
     });

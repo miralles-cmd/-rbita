@@ -23,8 +23,10 @@ Encuesta anónima para saber cómo usan UACloud y Moodle los estudiantes de cada
 2. En vercel.com → *Add New → Project*, importa el repositorio (preset *Other*, sin cambiar nada).
 3. En el proyecto → *Storage → Create Database → Blob*: acceso **Private**, región **Frankfurt (fra1)** y marca «Add a read-write token env var». Vercel crea `BLOB_READ_WRITE_TOKEN` y `BLOB_STORE_ID`.
 4. Vuelve a desplegar (*Deployments → Redeploy*) para que la función vea las variables.
-5. Copia el valor de `BLOB_READ_WRITE_TOKEN` (Settings → Environment Variables) en este portátil:
-   `printf '%s' 'EL_TOKEN' > ~/.orbita-encuesta/token-blob && chmod 600 ~/.orbita-encuesta/token-blob`
+5. Guarda el token en este portátil. El navegador del panel de Claude no deja copiar: hazlo en tu navegador normal.
+   En Vercel → *Storage → encuesta-orbita-blob → Quickstart → .env.local → Show secret*, selecciona el valor que empieza por `vercel_blob_rw_`, pulsa Ctrl+C y ejecuta:
+   `python3 herramientas/token-desde-portapapeles.py`
+   (o `bash herramientas/guardar-token.sh` para pegarlo a mano con Ctrl+Shift+V). Queda en `~/.orbita-encuesta/token-blob` con permisos 600.
 
 ## Leer las respuestas
 ```bash

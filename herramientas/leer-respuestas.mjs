@@ -76,7 +76,7 @@ for (const f of readdirSync(cifradas).filter((f) => f.endsWith('.json')).sort())
 const UTIL = ['radar', 'horario', 'nuevos', 'detectar', 'juntos', 'buscador', 'descarga'];
 const COLS = ['id', 'mes', 'centro', 'titulacion', 'curso', 'frecuencia', 'horas', 'dispositivo', 'navegador', 'movil', 'moodle',
   'apps', 'apps_otro', 'tareas', 'tareas_otro', 'dificultad', 'fechas', 'molesta', ...UTIL.map((u) => 'util_' + u),
-  'orden', 'instalaria', 'idioma', 'propuesta'];
+  'orden', 'instalaria', 'idioma', 'propuesta', 'permiso_lucro'];
 
 const plano = filas.map(({ id, mes, respuestas: r = {} }) => {
   const o = { id, mes };

@@ -97,6 +97,11 @@
         { id: 'instalaria', tipo: 'uno', texto: '¿Instalarías una extensión así en tu navegador?', ayuda: 'Se instala con un clic desde la tienda de extensiones de Chrome, Edge o Firefox.', ops: ['Sí', 'Quizá', 'No'], req: true },
         { id: 'idioma', tipo: 'uno', texto: '¿En qué idioma la preferirías?', ops: ['Castellano', 'Valenciano', 'Inglés'], req: true },
         { id: 'propuesta', tipo: 'largo', texto: '¿Qué te gustaría que hiciera?', ayuda: 'Opcional. No escribas tu nombre ni datos que te identifiquen.', max: 600 },
+        {
+          id: 'permiso_lucro', tipo: 'casilla', req: true, texto: 'Permiso de uso de tus respuestas',
+          ayuda: 'Obligatorio para enviar la encuesta. Tus respuestas siguen siendo anónimas.',
+          etiqueta: 'Autorizo al equipo de Órbita a usar las respuestas anónimas que he dado en esta encuesta para desarrollar, promocionar y comercializar Órbita, también con fines lucrativos.',
+        },
       ],
     },
   ];
@@ -157,7 +162,7 @@
           el('li', null, el('strong', null, 'Solo lo necesario: '), 'tu centro, titulación y curso, y cómo usas la web.'),
           el('li', null, el('strong', null, 'Cifrada: '), 'tus respuestas se cifran en este navegador y solo el equipo de Órbita puede leerlas.'),
           el('li', null, el('strong', null, 'Sin rastreo: '), 'esta web no usa cookies, analítica ni servicios de terceros.'),
-          el('li', null, el('strong', null, 'Para qué: '), 'decidir cómo se adapta Órbita a cada carrera. Publicaremos solo resultados agregados.'),
+          el('li', null, el('strong', null, 'Para qué: '), 'decidir cómo se adapta Órbita a cada carrera. Publicaremos solo resultados agregados. Al final te pediremos permiso para usar tus respuestas también con fines lucrativos.'),
         ),
       ),
       el('div', { class: 'tarjeta' },
@@ -265,6 +270,7 @@
     else if (q.tipo === 'matriz') cuerpo = matriz(q, fs);
     else if (q.tipo === 'texto') cuerpo = texto(q, fs);
     else if (q.tipo === 'largo') cuerpo = largo(q);
+    else if (q.tipo === 'casilla') cuerpo = casilla(q, fs);
     fs.append(...[].concat(cuerpo));
 
     if (errores[q.id]) fs.append(el('p', { class: 'msg-error', role: 'alert' }, errores[q.id]));
@@ -333,6 +339,12 @@
     return otroTxt ? [caja, otroTxt] : caja;
   }
 
+  function casilla(q, fs) {
+    const c = el('input', { type: 'checkbox', id: 'c-' + q.id, checked: resp[q.id] === 'Sí' });
+    c.addEventListener('change', () => { if (c.checked) { resp[q.id] = 'Sí'; limpiar(fs, q); } else delete resp[q.id]; });
+    return el('label', { class: 'consent', for: 'c-' + q.id }, c, el('span', null, q.etiqueta));
+  }
+
   function escala(nombre, actual, alCambiar, etiqueta) {
     const caja = el('div', { class: 'escala', role: 'radiogroup', 'aria-label': etiqueta || null });
     for (let n = 1; n <= 5; n++) {
@@ -385,6 +397,8 @@
       } else if (q.tipo === 'varios') {
         if (!v || !v.length) errores[q.id] = 'Elige al menos una opción.';
         else if (v.includes('Otra') && !resp[q.id + '_otro']) errores[q.id] = 'Escribe cuál es la otra opción.';
+      } else if (q.tipo === 'casilla') {
+        if (v !== 'Sí') errores[q.id] = 'Marca la casilla para poder enviar.';
       } else if (!v) {
         errores[q.id] = q.tipo === 'texto' ? 'Escribe tu titulación.' : 'Elige una opción.';
       } else if (v === 'Otra' && q.otro && !resp[q.id + '_otro']) {

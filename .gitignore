@@ -6,3 +6,4 @@ respuestas*.csv
 respuestas*.json
 .datos-prueba/
 __pycache__/
+.claude/
